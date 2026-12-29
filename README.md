@@ -3,16 +3,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](pyproject.toml)
 
-**Coop-Surv-Stabl** (*Cooperative Survival Stability Selection*) is an open-source framework for **false-discovery-controlled multimodal right-censored survival biomarker discovery and dual-mode clinical deployment**.
+**Coop-Surv-Stabl** (*Cooperative Survival Stability Selection*) is an open-source framework for **knockoff-guided multimodal right-censored survival biomarker discovery and dual-mode clinical inference**.
 
 It is the official reference implementation accompanying our study:
-> *Cooperative survival stability selection integrates magnetic resonance imaging spatial habitat heterogeneity and biopsy tissue metabolomics to stratify occult progression risk in nasopharyngeal extranodal natural killer/T-cell lymphoma.*
+> *Cooperative survival stability selection integrates magnetic resonance imaging spatial habitat heterogeneity and biopsy tissue metabolomics to stratify progression risk in nasopharyngeal extranodal natural killer/T-cell lymphoma.*
 
 ---
 
 ## Methodological Advances over Original `Stabl`
 
-While artificial-noise stability selection ([Hédou et al., *Nat. Biotechnol.* 2024](https://doi.org/10.1038/s41587-023-02033-x)) provides finite-sample false discovery rate (FDR) control for uncensored classification and continuous regression, clinical-omics survival cohorts face right-censored rare events, rank-deficient $p \gg n$ feature blocks, severe dimensionality asymmetry between clinical indices and omics matrices, and missing modalities in frontline hospitals. **Coop-Surv-Stabl** resolves these four bottlenecks:
+While artificial-noise stability selection ([Hédou et al., *Nat. Biotechnol.* 2024](https://doi.org/10.1038/s41587-023-02033-x)) uses surrogate false discovery proportion (`FDP+`) thresholding for uncensored classification and continuous regression, clinical-omics survival cohorts face right-censored rare events, rank-deficient $p \gg n$ feature blocks, severe dimensionality asymmetry between clinical indices and omics matrices, and missing modalities in frontline hospitals. **Coop-Surv-Stabl** addresses these four requirements:
 
 1. **Event-Stratified Tied-Time Cox Subsampling & Support-Scaled Refitting (`surv_stabl.py`, `cox_efron.py`)**
    Replaces uncensored generalized linear losses with an exact unique-time aggregated Efron/Breslow Cox partial negative log-likelihood (`ExactTiedCox`, evaluated in $\mathcal{O}(n)$ operations after time sorting), paired with $B = 200$ event-stratified subsamples ($55\%$ of event cases and $55\%$ of censored cases drawn without replacement) and support-size-adaptive Efron ridge-Cox debiasing ($\lambda_{\text{refit}} = \max(0.45,\; 0.16\,|\hat{S}|)$).
@@ -20,10 +20,10 @@ While artificial-noise stability selection ([Hédou et al., *Nat. Biotechnol.* 2
    Synthesizes equicorrelated second-order Gaussian Model-X knockoffs directly in the $n$-dimensional sample row space via $\frac{1}{n}\mathbf{X}\mathbf{X}^\top$ spectral decomposition and closed-form OAS eigenvalue shrinkage in $\mathcal{O}(n^2 p)$ time—preserving intra-modality texture and metabolite correlation blocks without $p \times p$ Cholesky rank-deficiency failures.
 3. **Domain-Asymmetric Anchor Protection (`cooperative_fusion.py`)**
    Exempts compact, domain-validated clinical and macroscopic imaging anchors (e.g., PINK-E, tumor volume, and voxel-wise spatial habitat intratumoral heterogeneity [ITH]) from discrete knockoff counting-bound underpowering and thousand-dimensional omics dilution, while applying noise-injected `Surv-Stabl` independently to high-dimensional radiomics and metabolomics views.
-4. **Leak-Free Inner-OOF Cooperative Cox Coupling & Dual-Mode Inference (`cooperative_fusion.py`)**
-   Estimates unbiased stream sub-scores strictly out-of-fold via inner 3-fold stratified cross-validation and solves a non-negative agreement-penalized multiview Efron Cox objective ($\rho_{\text{agree}} = 0.25$). Because the composite risk predictor decomposes additively across views, it supports:
+4. **Inner-Fold OOF Cooperative Cox Coupling & Dual-Mode Inference (`cooperative_fusion.py`)**
+   Estimates stream sub-scores strictly out-of-fold via inner 3-fold stratified cross-validation and solves a non-negative agreement-penalized multiview Efron Cox objective ($\rho_{\text{agree}} = 0.25$). Because the composite risk predictor decomposes additively across views, it supports:
    - **Mode 1 (Full Multimodal)**: Integrates clinical, cascaded multi-scale MRI, and biopsy tissue LC-MS metabolomics;
-   - **Mode 2 (Noninvasive Fallback)**: Deploys clinical and cascaded MRI seamlessly when specialized biopsy mass spectrometry is unavailable, while preserving exact held-out linear SHAP attributions.
+   - **Mode 2 (Biopsy-Free Fallback)**: Evaluates clinical and cascaded MRI streams using dedicated non-negative cooperative weights when specialized biopsy mass spectrometry is unavailable, while preserving exact held-out linear SHAP attributions.
 
 ---
 
