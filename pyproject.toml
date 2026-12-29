@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "coop-surv-stabl"
 version = "1.0.0"
-description = "Cooperative Survival Stability Selection (Coop-Surv-Stabl) for false-discovery-controlled multimodal right-censored survival prediction"
+description = "Cooperative Survival Stability Selection (Coop-Surv-Stabl) for knockoff-guided multimodal right-censored survival prediction"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
