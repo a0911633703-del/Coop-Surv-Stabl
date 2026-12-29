@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Coop-Surv-Stabl in your research, please cite our study."
+title: "Coop-Surv-Stabl: Cooperative Survival Stability Selection for Multimodal Clinical-Radiometabolic Risk Stratification"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/a0911633703-del/Coop-Surv-Stabl"
+type: software
+keywords:
+  - survival-analysis
+  - stability-selection
+  - knockoffs
+  - false-discovery-rate
+  - multiview-learning
+  - radiomics
+  - spatial-habitat-heterogeneity
+  - metabolomics
+authors:
+  - name: "Department of Radiology and Translational Lymphoma Research Group, Hunan Cancer Hospital"

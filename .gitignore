@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Unit test / coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# OS / Office temporary files
+.DS_Store
+Thumbs.db
+~$*
+
+# Clinical / patient medical imaging & private tabular data (NEVER commit PHI)
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mha
+data/private/
+results/private/
