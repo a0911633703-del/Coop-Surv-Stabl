@@ -2,8 +2,8 @@
 """
 surv_stabl.py
 -------------
-Event-stratified half-sample elastic-net Cox subsampling (B = 200), Model-X knockoff
-surrogate false discovery proportion upper bound FDP+(theta) minimization, and
+Event-stratified 55% subsampled elastic-net Cox stability selection (B = 200),
+Model-X knockoff surrogate false discovery proportion FDP+(theta) minimization, and
 support-size-scaled tied-time Efron ridge-Cox debiasing refit (`fit_surv_stabl`
 and scikit-learn-compatible `SurvStablSelector`).
 """
